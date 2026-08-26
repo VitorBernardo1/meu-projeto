@@ -1,0 +1,21 @@
+name: Primeira Pipeline
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar Código do Repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar o Java no runner
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17' # Altere para a versão do Java que você está utilizando (ex: '11', '17', '21')
+          distribution: 'temurin' 
+
+      - name: Executar os testes automatizados
+        run: mvn test
